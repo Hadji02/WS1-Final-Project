@@ -7,9 +7,16 @@ function App() {
   return (
     <Router>
       <div className="container">
-        <header style={{ marginBottom: '2rem', borderBottom: '2px solid #007bff', paddingBottom: '1rem' }}>
-          <h1 style={{ color: '#007bff' }}>Barangay Document Services</h1>
-          <p style={{ color: '#666' }}>Document Request Management System</p>
+        <header style={{ 
+          marginBottom: '2rem', 
+          padding: '1.5rem',
+          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+          borderRadius: '12px',
+          boxShadow: '0 4px 6px rgba(0, 0, 0, 0.1)',
+          color: 'white'
+        }}>
+          <h1 style={{ margin: 0, fontSize: '1.8rem', fontWeight: 'bold' }}>Barangay Document Services</h1>
+          <p style={{ margin: '0.5rem 0 0 0', opacity: 0.9 }}>Document Request Management System</p>
         </header>
 
         <Routes>
@@ -20,9 +27,16 @@ function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
 
-        <footer style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '2px solid #007bff', textAlign: 'center', color: '#666' }}>
-          <p>© 2026 Barangay San Rafael Document Services System</p>
-        
+        <footer style={{ 
+          marginTop: '3rem', 
+          padding: '1.5rem',
+          background: '#f8f9fa',
+          borderRadius: '8px',
+          textAlign: 'center', 
+          color: '#666',
+          fontSize: '0.9rem'
+        }}>
+          <p style={{ margin: 0 }}>© 2026 Barangay San Rafael Document Services System</p>
         </footer>
       </div>
     </Router>

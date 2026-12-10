@@ -129,22 +129,22 @@ export default function DocumentRequestForm() {
   return (
     <div>
       <div style={{ marginBottom: '1.5rem' }}>
-        <Link to="/" style={{ color: '#007bff', textDecoration: 'none' }}>← Back to List</Link>
+        <Link to="/" style={{ color: '#667eea', textDecoration: 'none', fontWeight: '500' }}>← Back to List</Link>
       </div>
 
-      <div style={{ background: 'white', padding: '2rem', borderRadius: '4px', boxShadow: '0 2px 4px rgba(0,0,0,0.1)' }}>
-        <h2 style={{ marginBottom: '1.5rem', borderBottom: '2px solid #007bff', paddingBottom: '0.5rem' }}>
+      <div style={{ background: 'white', padding: '2rem', borderRadius: '12px', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
+        <h2 style={{ marginBottom: '1.5rem', fontSize: '1.5rem', color: '#333', borderBottom: '2px solid #e9ecef', paddingBottom: '0.5rem' }}>
           {isEdit ? 'Edit Document Request' : 'New Document Request'}
         </h2>
 
         {success && (
-          <div style={{ background: '#d4edda', color: '#155724', padding: '1rem', borderRadius: '4px', marginBottom: '1rem' }}>
+          <div style={{ background: '#d1fae5', color: '#065f46', padding: '1rem', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #a7f3d0' }}>
             {isEdit ? 'Document request updated successfully!' : 'Document request created successfully!'}
           </div>
         )}
 
         {submitError && (
-          <div style={{ background: '#f8d7da', color: '#721c24', padding: '1rem', borderRadius: '4px', marginBottom: '1rem' }}>
+          <div style={{ background: '#fee2e2', color: '#991b1b', padding: '1rem', borderRadius: '8px', marginBottom: '1rem', border: '1px solid #fecaca' }}>
             {submitError}
           </div>
         )}
@@ -152,7 +152,7 @@ export default function DocumentRequestForm() {
         <form onSubmit={handleSubmit}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1.5rem' }}>
             <div>
-              <label htmlFor="resident_id" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="resident_id" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Resident *
               </label>
               <select
@@ -161,7 +161,7 @@ export default function DocumentRequestForm() {
                 value={formData.resident_id}
                 onChange={handleChange}
                 disabled={isEdit}
-                style={{ width: '100%', padding: '8px', border: errors.resident_id ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.resident_id ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none', backgroundColor: 'white' }}
               >
                 <option value="">Select a resident</option>
                 {residents.map((r) => (
@@ -174,7 +174,7 @@ export default function DocumentRequestForm() {
             </div>
 
             <div>
-              <label htmlFor="doctype_id" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="doctype_id" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Document Type *
               </label>
               <select
@@ -183,7 +183,7 @@ export default function DocumentRequestForm() {
                 value={formData.doctype_id}
                 onChange={handleChange}
                 disabled={isEdit}
-                style={{ width: '100%', padding: '8px', border: errors.doctype_id ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.doctype_id ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none', backgroundColor: 'white' }}
               >
                 <option value="">Select document type</option>
                 {documentTypes.map((dt) => (
@@ -196,7 +196,7 @@ export default function DocumentRequestForm() {
             </div>
 
             <div>
-              <label htmlFor="official_id" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="official_id" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Official *
               </label>
               <select
@@ -205,7 +205,7 @@ export default function DocumentRequestForm() {
                 value={formData.official_id}
                 onChange={handleChange}
                 disabled={isEdit}
-                style={{ width: '100%', padding: '8px', border: errors.official_id ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.official_id ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none', backgroundColor: 'white' }}
               >
                 <option value="">Select an official</option>
                 {officials.map((o) => (
@@ -218,7 +218,7 @@ export default function DocumentRequestForm() {
             </div>
 
             <div style={{ gridColumn: '1 / -1' }}>
-              <label htmlFor="purpose" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="purpose" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Purpose *
               </label>
               <input
@@ -228,13 +228,13 @@ export default function DocumentRequestForm() {
                 value={formData.purpose}
                 onChange={handleChange}
                 maxLength={100}
-                style={{ width: '100%', padding: '8px', border: errors.purpose ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.purpose ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none' }}
               />
               {errors.purpose && <p style={{ color: '#dc3545', fontSize: '0.85rem', marginTop: '0.25rem' }}>{errors.purpose}</p>}
             </div>
 
             <div>
-              <label htmlFor="requested_at" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="requested_at" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Request Date *
               </label>
               <input
@@ -244,13 +244,13 @@ export default function DocumentRequestForm() {
                 value={formData.requested_at}
                 onChange={handleChange}
                 disabled={isEdit}
-                style={{ width: '100%', padding: '8px', border: errors.requested_at ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.requested_at ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none' }}
               />
               {errors.requested_at && <p style={{ color: '#dc3545', fontSize: '0.85rem', marginTop: '0.25rem' }}>{errors.requested_at}</p>}
             </div>
 
             <div>
-              <label htmlFor="released_at" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="released_at" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Release Date
               </label>
               <input
@@ -259,13 +259,13 @@ export default function DocumentRequestForm() {
                 name="released_at"
                 value={formData.released_at}
                 onChange={handleChange}
-                style={{ width: '100%', padding: '8px', border: errors.released_at ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.released_at ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none' }}
               />
               {errors.released_at && <p style={{ color: '#dc3545', fontSize: '0.85rem', marginTop: '0.25rem' }}>{errors.released_at}</p>}
             </div>
 
             <div>
-              <label htmlFor="amount_paid" style={{ display: 'block', fontWeight: 'bold', marginBottom: '0.5rem', color: '#666' }}>
+              <label htmlFor="amount_paid" style={{ display: 'block', fontWeight: '600', marginBottom: '0.5rem', color: '#666', fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Amount Paid *
               </label>
               <input
@@ -276,23 +276,42 @@ export default function DocumentRequestForm() {
                 onChange={handleChange}
                 step="0.01"
                 min="0"
-                style={{ width: '100%', padding: '8px', border: errors.amount_paid ? '2px solid #dc3545' : '1px solid #ddd', borderRadius: '4px' }}
+                style={{ width: '100%', padding: '10px 15px', border: errors.amount_paid ? '2px solid #dc3545' : '1px solid #e0e0e0', borderRadius: '8px', fontSize: '0.95rem', outline: 'none' }}
               />
               {errors.amount_paid && <p style={{ color: '#dc3545', fontSize: '0.85rem', marginTop: '0.25rem' }}>{errors.amount_paid}</p>}
             </div>
           </div>
 
-          <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #eee', display: 'flex', gap: '1rem' }}>
+          <div style={{ marginTop: '2rem', paddingTop: '1.5rem', borderTop: '1px solid #e9ecef', display: 'flex', gap: '1rem' }}>
             <button
               type="submit"
               disabled={submitting}
-              style={{ padding: '10px 20px', background: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: submitting ? 'not-allowed' : 'pointer', fontSize: '1rem' }}
+              style={{ 
+                padding: '12px 24px', 
+                background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)', 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: '8px', 
+                cursor: submitting ? 'not-allowed' : 'pointer', 
+                fontSize: '1rem',
+                fontWeight: '500',
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+              }}
             >
               {submitting ? 'Saving...' : (isEdit ? 'Update Request' : 'Create Request')}
             </button>
             <Link
               to="/"
-              style={{ padding: '10px 20px', background: '#6c757d', color: 'white', textDecoration: 'none', borderRadius: '4px', display: 'inline-block' }}
+              style={{ 
+                padding: '12px 24px', 
+                background: '#6c757d', 
+                color: 'white', 
+                textDecoration: 'none', 
+                borderRadius: '8px', 
+                display: 'inline-block',
+                fontWeight: '500',
+                boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)'
+              }}
             >
               Cancel
             </Link>

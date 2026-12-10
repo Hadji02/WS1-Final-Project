@@ -1,0 +1,82 @@
+-- ============================================================
+-- BARANGAY SAN RAFAEL DOCUMENT SERVICES AND RESIDENT RECORDS SYSTEM
+-- Seed Data (DML): Sample Data for All 6 Tables
+-- Run after database/schema.sql on barangay_db
+-- ============================================================
+
+USE barangay_db;
+
+-- 1. ZONES (leader_id set after residents exist)
+INSERT INTO zone (zone_id, leader_id) VALUES
+(1, NULL),
+(2, NULL),
+(3, NULL);
+
+-- 2. HOUSEHOLDS (house_no 1-8)
+INSERT INTO household (house_no, street_name, zone_id) VALUES
+(1, 'Rizal Street',     1),
+(2, 'Rizal Street',     1),
+(3, 'Mabini Street',    1),
+(4, 'Mabini Street',    2),
+(5, 'Bonifacio Street', 2),
+(6, 'Bonifacio Street', 3),
+(7, 'Luna Street',      3),
+(8, 'Rizal Street',     3);
+
+-- 3. RESIDENTS (resident_id 1-14)
+INSERT INTO resident
+    (first_name, last_name, birth_date, sex, civil_status, contact_no, house_no)
+VALUES
+('Antonio', 'Dela Cruz',  '1975-03-15', 'Male',   'Married',   '09171234501', 1),
+('Elena',   'Dela Cruz',  '1978-07-20', 'Female', 'Married',   '09171234502', 1),
+('Mark',    'Dela Cruz',  '2005-11-05', 'Male',   'Single',    '09171234503', 1),
+('Sofia',   'Garcia',     '1992-01-10', 'Female', 'Single',    '09171234504', 2),
+('Ramon',   'Garcia',     '1980-06-25', 'Male',   'Married',   '09171234505', 3),
+('Liza',    'Garcia',     '1983-09-12', 'Female', 'Married',   '09171234506', 3),
+('Daniel',  'Reyes',      '1987-04-18', 'Male',   'Single',    '09171234507', 4),
+('Angela',  'Reyes',      '1989-12-30', 'Female', 'Married',   '09171234508', 4),
+('Roberto', 'Mendoza',    '1970-02-14', 'Male',   'Married',   '09171234509', 5),
+('Carla',   'Fernandez',  '1985-05-09', 'Female', 'Single',    '09171234510', 5),
+('Miguel',  'Torres',     '1979-08-21', 'Male',   'Married',   '09171234511', 6),
+('Nena',    'Villanueva', '1982-10-03', 'Female', 'Widowed',   '09171234512', 6),
+('Pedro',   'Santos',     '1968-01-27', 'Male',   'Married',   NULL,          7),
+('Maria',   'Lopez',      '1995-06-16', 'Female', 'Single',    '09171234514', 8);
+
+-- 4. SET ZONE LEADERS
+UPDATE zone SET leader_id = 1  WHERE zone_id = 1;
+UPDATE zone SET leader_id = 5  WHERE zone_id = 2;
+UPDATE zone SET leader_id = 13 WHERE zone_id = 3;
+
+-- 5. DOCUMENT TYPES (doctype_id 1-4)
+INSERT INTO document_type (doctype_name, fee) VALUES
+('Barangay Clearance',       50.00),
+('Certificate of Residency', 30.00),
+('Certificate of Indigency',  0.00),
+('Business Clearance',      100.00);
+
+-- 6. OFFICIALS (official_id 1-4)
+INSERT INTO official (resident_id, position) VALUES
+(9,  'Captain'),
+(10, 'Secretary'),
+(11, 'Kagawad'),
+(12, 'Treasurer');
+
+-- 7. DOCUMENT REQUESTS (request_id 1-15)
+INSERT INTO document_request
+    (resident_id, doctype_id, official_id, purpose, requested_at, released_at, amount_paid)
+VALUES
+(1,  1, 2, 'Employment requirement',  '2026-01-05 09:00:00', '2026-01-05 14:00:00',  50.00),
+(2,  2, 2, 'School requirement',      '2026-01-06 10:00:00', '2026-01-06 15:00:00',  30.00),
+(3,  3, 2, 'Financial assistance',    '2026-01-07 11:00:00', NULL,                    0.00),
+(4,  1, 2, 'First-time jobseeker',    '2026-01-08 08:30:00', '2026-01-08 13:00:00',   0.00),
+(5,  4, 1, 'Business registration',   '2026-01-10 09:30:00', '2026-01-10 16:00:00', 100.00),
+(6,  2, 2, 'School requirement',      '2026-01-12 10:30:00', NULL,                   30.00),
+(7,  1, 3, 'Employment requirement',  '2026-01-15 13:00:00', '2026-01-15 17:00:00',  50.00),
+(8,  3, 2, 'Medical assistance',      '2026-01-17 14:00:00', NULL,                    0.00),
+(14, 1, 2, 'Passport application',    '2026-02-02 09:15:00', '2026-02-02 11:00:00',  50.00),
+(13, 3, 3, 'Burial assistance',       '2026-02-03 10:00:00', '2026-02-03 15:30:00',   0.00),
+(4,  2, 2, 'Scholarship application', '2026-02-10 08:45:00', '2026-02-11 09:00:00',  30.00),
+(1,  4, 1, 'Business renewal',        '2026-02-14 13:20:00', '2026-02-14 16:45:00', 100.00),
+(7,  2, 4, 'Bank requirement',        '2026-02-20 10:10:00', '2026-02-20 14:00:00',  30.00),
+(12, 1, 2, 'Employment requirement',  '2026-03-01 09:00:00', NULL,                   50.00),
+(9,  3, 3, 'Medical assistance',      '2026-03-04 11:30:00', '2026-03-04 15:00:00',   0.00);

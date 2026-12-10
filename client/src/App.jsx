@@ -19,6 +19,11 @@ function App() {
           <Route path="/requests/:id/edit" element={<DocumentRequestForm />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+
+        <footer style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: '2px solid #007bff', textAlign: 'center', color: '#666' }}>
+          <p>© 2026 Barangay San Rafael Document Services System</p>
+        
+        </footer>
       </div>
     </Router>
   );

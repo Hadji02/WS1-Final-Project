@@ -4,13 +4,12 @@ A full-stack web application for managing document requests in Barangay San Rafa
 
 ## Live URL
 
-[To be added after deployment]
+   
 
 ## Team and Roles
 
-- [Your Name] - Full Stack Developer
-- [Team Member 2] - [Role]
-- [Team Member 3] - [Role]
+- Member 1: Hadji Jamil P. Tanog - planning, coding
+- Member 2: Christoph Lico B.Pesimo - tester, coding
 
 ## Project Overview
 

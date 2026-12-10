@@ -8,7 +8,4 @@ Another significant challenge was implementing proper validation both on the cli
 
 If I were to do this project differently, I would implement React Query for better data fetching and caching, which would improve the user experience by reducing loading states. I would also add more comprehensive error boundary handling and implement automated testing for the API routes.
 
-Team contribution:
-- [Your Name]: 100%
-- [Team Member 2]: [percentage]%
-- [Team Member 3]: [percentage]%
+Name: Hadji Jamil P. Tanog
